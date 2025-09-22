@@ -1,4 +1,10 @@
-module Fluxia.Language.Ast (Token (..), Operator (..), Paren (..), symbolMapping) where
+module Fluxia.Language.Ast
+  ( Token(..),
+    Operator(..),
+    Paren(..),
+    symbolMapping,
+    Expr(..)
+  ) where
 
 import qualified Data.Map as M
 
@@ -16,16 +22,21 @@ data Paren
 
 data Token
   = TokInt Integer
+  | TokIdent String
   | TokOp Operator
   | TokParen Paren
+  | TokComma
   | TokNewline
   deriving (Show, Eq)
 
--- TODO: Position
-data Position = Position
-  { line :: Int,
-    column :: Int
-  }
+data Expr
+  = EInt Integer
+  | EVar String
+  | ECall String [Expr]
+  | EStruct String [(String, Expr)]
+  | EArray [Expr]
+  | EBinOp Operator Expr Expr
+  deriving (Show, Eq)
 
 symbolMapping :: M.Map Char Token
 symbolMapping =
@@ -35,5 +46,6 @@ symbolMapping =
       ('*', TokOp OpStar),
       ('/', TokOp OpSlash),
       ('(', TokParen ParenOpen),
-      (')', TokParen ParenClose)
+      (')', TokParen ParenClose),
+      (',', TokComma)
     ]
