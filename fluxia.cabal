@@ -26,7 +26,9 @@ source-repository head
 library
   exposed-modules:
       Fluxia.Language.Ast
+      Fluxia.Language.Errors
       Fluxia.Language.Lexer
+      Fluxia.Language.Parser
   other-modules:
       Paths_fluxia
   autogen-modules:
