@@ -2,7 +2,7 @@
 
 Fluxia is an experimental functional programming language designed to be super simple and compile to the Erlang VM (BEAM). Ideally, it combines the clean, minimalist syntax of modern functional languages with the robust, concurrent runtime of Erlang.
 
-> **Note:** This project is currently in the early stages of development.
+> **Note:** This project is currently in the early stages of development and study. The syntax is experimental and **subject to change at any moment**. The goal is to be as simple as possible while leveraging the robust concurrency and fault tolerance advantages of the BEAM.
 
 ## Features
 
